@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>PauseTogether</AssemblyName>
+    <RootNamespace>PauseTogether</RootNamespace>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>portable</DebugType>
+    <!-- Point VINTAGE_STORY at a Vintage Story install (client or server) to build. -->
+    <VintageStoryPath Condition="'$(VintageStoryPath)' == ''">$(VINTAGE_STORY)</VintageStoryPath>
+  </PropertyGroup>
+
+  <Target Name="CheckVintageStoryPath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(VintageStoryPath)' == '' Or !Exists('$(VintageStoryPath)/VintagestoryAPI.dll')"
+           Text="Set the VINTAGE_STORY environment variable (or pass -p:VintageStoryPath=...) to a Vintage Story 1.22 install or server folder containing VintagestoryAPI.dll." />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(VintageStoryPath)/VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VSEssentials">
+      <HintPath>$(VintageStoryPath)/Mods/VSEssentials.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="protobuf-net">
+      <HintPath>$(VintageStoryPath)/Lib/protobuf-net.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../resources/**/*" LinkBase="." CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

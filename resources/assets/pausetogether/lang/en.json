@@ -1,0 +1,23 @@
+{
+  "chat-paused": "Time is paused while everyone is in the menu.",
+  "chat-resumed": "Time is running again.",
+
+  "status-paused": "Pause Together: time is PAUSED.",
+  "status-running": "Pause Together: time is running.",
+  "status-disabled": "Pausing is disabled on this server (/pausetogether enable to turn it on).",
+  "status-counts": "{0} of {1} counted players are in a menu (pauses at {2}%).",
+  "status-pending": "Everyone is in a menu; time will pause in a moment.",
+  "status-player-menu": "in menu",
+  "status-player-playing": "playing",
+  "status-player-nomod": "playing (mod not installed, keeps time running)",
+  "status-player-nomod-ignored": "mod not installed (not counted)",
+
+  "cmd-desc": "Shows whether Pause Together has paused time, and who is in a menu.",
+  "cmd-status-desc": "Shows whether time is paused and each player's menu state.",
+  "cmd-enable-desc": "Turns Pause Together's pausing on.",
+  "cmd-disable-desc": "Turns Pause Together's pausing off.",
+  "cmd-reload-desc": "Reloads pausetogether.json from the ModConfig folder.",
+  "cmd-enabled": "Pause Together enabled.",
+  "cmd-disabled": "Pause Together disabled. Time will no longer pause for menus.",
+  "cmd-reloaded": "Pause Together settings reloaded."
+}

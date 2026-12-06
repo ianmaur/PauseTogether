@@ -1,0 +1,15 @@
+{
+  "type": "code",
+  "modid": "pausetogether",
+  "name": "Pause Together",
+  "version": "1.0.0",
+  "authors": ["InvalidSyntax"],
+  "website": "https://github.com/ianmaur/PauseTogether",
+  "description": "Multiplayer pause: game time stops while everyone online is in the pause menu, and resumes as soon as anyone returns. Works on dedicated servers; players without the mod can still join.",
+  "side": "Universal",
+  "requiredOnClient": false,
+  "requiredOnServer": true,
+  "dependencies": {
+    "game": "1.22.0"
+  }
+}
