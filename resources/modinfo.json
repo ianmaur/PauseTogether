@@ -2,12 +2,12 @@
   "type": "code",
   "modid": "pausetogether",
   "name": "Pause Together",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "authors": ["InvalidSyntax"],
   "website": "https://github.com/ianmaur/PauseTogether",
-  "description": "Multiplayer pause: while everyone online is in the pause menu, game time stops and creatures freeze, and everything resumes as soon as anyone returns. Each effect can be turned on or off per server. Players without the mod can still join.",
+  "description": "Multiplayer pause: while everyone online is in the pause menu, game time stops and creatures freeze, and everything resumes as soon as anyone returns. Each effect can be turned on or off per server.",
   "side": "Universal",
-  "requiredOnClient": false,
+  "requiredOnClient": true,
   "requiredOnServer": true,
   "dependencies": {
     "game": "1.22.0"

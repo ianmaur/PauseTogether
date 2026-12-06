@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- The mod is now required on clients as well as the server. Every player's game has to report when it's in the menu, so a player without the mod would keep the world from ever pausing. When installed from the Mod DB, joining players are offered the mod as an automatic download.
+- **Note for servers updating from 1.1.0 or earlier:** players need the mod installed to join.
+
 ## 1.1.0
 
 - New: creatures freeze while paused. Animals, monsters, villagers and pets stop what they're doing until someone returns (uses the game's own `runAiTasks` world setting).

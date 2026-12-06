@@ -30,11 +30,12 @@ Both effects use the game's own mechanisms and never change your own settings:
 
 ## Installing
 
-Put the mod zip in the `Mods` folder of the **server**, and of **each player** who wants their pause menu to count.
+Put the mod zip in the server's `Mods` folder. Every player needs it too, since each player's game reports when they're in the menu:
 
-- Players without the mod can still join the server.
-- By default they count as "always playing", so the world doesn't pause while they're online (see `IgnorePlayersWithoutMod`).
-- In single player the game already pauses on its own; the mod is harmless there.
+- **From the Mod DB:** players joining the server are offered the mod as a download automatically, like any other required mod.
+- **From GitHub or elsewhere:** each player copies the zip into their own `Mods` folder. A player without it can't join the server.
+
+In single player the game already pauses on its own; the mod is harmless there.
 
 Requires Vintage Story 1.22 or newer.
 
@@ -49,7 +50,7 @@ The server creates `ModConfig/pausetogether.json` on first start:
 | `FreezeCreatures` | `true` | Freeze creature AI while paused. |
 | `PreventDamageWhilePaused` | `true` | Players take no damage while paused. |
 | `PauseThresholdPercent` | `100` | Share of counted players who must be in a menu. `100` = everyone; `50` = half. |
-| `IgnorePlayersWithoutMod` | `false` | `false`: players without the mod keep the world running. `true`: they're left out of the count. |
+| `IgnorePlayersWithoutMod` | `false` | Only matters if a player somehow joins without the mod (it's normally required). `false`: they keep the world running. `true`: they're left out of the count. |
 | `MenuDialogCodes` | `["escapemenudialog"]` | Which dialogs count as a menu. Add `"worldmapdialog"` to also pause while the map is open. |
 | `PauseDelaySeconds` | `1.0` | How long everyone must stay in a menu before the world pauses. |
 | `AnnounceInChat` | `true` | Post a chat message when the world pauses and resumes. |
