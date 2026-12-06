@@ -87,7 +87,7 @@ public class ClientMenuWatcher
         // The server's calendar packets carry the real state; this just makes the sky and clock
         // stop (or start) immediately instead of waiting for the next periodic calendar update.
         if (freezer == null) return;
-        if (packet.Paused) freezer.Hold();
+        if (packet.Paused && packet.TimeStopped) freezer.Hold();
         else freezer.Release();
     }
 }

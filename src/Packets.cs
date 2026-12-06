@@ -18,10 +18,14 @@ public class ClientSettingsPacket
     public string[]? MenuDialogCodes { get; set; }
 }
 
-/// <summary>Server → client: whether time is currently paused by this mod.</summary>
+/// <summary>Server → client: whether the mod's pause is active, and whether it stops time.</summary>
 [ProtoContract]
 public class PauseStatePacket
 {
     [ProtoMember(1)]
     public bool Paused { get; set; }
+
+    /// <summary>True if this pause stops the clock (PauseTime). Added in 1.1.0.</summary>
+    [ProtoMember(2)]
+    public bool TimeStopped { get; set; }
 }

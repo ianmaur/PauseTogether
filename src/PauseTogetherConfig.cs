@@ -7,8 +7,20 @@ public class PauseTogetherConfig
 {
     public const string FileName = "pausetogether.json";
 
-    /// <summary>Turns the mod's time pausing on or off without uninstalling it.</summary>
+    /// <summary>Turns the mod on or off without uninstalling it.</summary>
     public bool Enabled { get; set; } = true;
+
+    /// <summary>
+    /// While paused, stop the game calendar: time of day, seasons, crop growth, food spoilage
+    /// and everything else that runs on game time.
+    /// </summary>
+    public bool PauseTime { get; set; } = true;
+
+    /// <summary>
+    /// While paused, freeze creature AI: animals, monsters, villagers and pets stop what they're doing
+    /// and stand still. Physics still applies.
+    /// </summary>
+    public bool FreezeCreatures { get; set; } = true;
 
     /// <summary>
     /// Percentage of counted players who must be in a menu before time pauses.
@@ -35,10 +47,13 @@ public class PauseTogetherConfig
     public bool AnnounceInChat { get; set; } = true;
 
     /// <summary>
-    /// While time is paused, players take no damage. Creatures still move while time is paused,
-    /// so this keeps someone who stepped away in the menu safe.
+    /// While paused, players take no damage, so nobody is hurt while they're away in the menu.
+    /// Most useful when FreezeCreatures is off, since creatures then keep moving.
     /// </summary>
     public bool PreventDamageWhilePaused { get; set; } = true;
+
+    /// <summary>True if pausing would actually do something. A method so it isn't written to the config file.</summary>
+    public bool HasAnyEffect() => PauseTime || FreezeCreatures;
 
     public void Sanitize()
     {

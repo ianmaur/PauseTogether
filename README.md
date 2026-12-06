@@ -1,27 +1,39 @@
 # Pause Together
 
-A multiplayer pause for Vintage Story. Game time stops while **everyone online is in the pause menu**, and starts again as soon as anyone goes back to playing.
+A multiplayer pause for Vintage Story. While **everyone online is in the pause menu**, game time stops and creatures freeze. Everything starts again as soon as anyone goes back to playing.
 
 - Alone on a server? Press Esc and the world waits for you, just like single player.
-- Two players? Time keeps running until **both** of you are in the menu.
-- Step away from your Steam Deck or PC without losing a day of crop growth, food freshness or progress toward winter.
+- Two players? The world keeps running until **both** of you are in the menu.
+- Step away from your Steam Deck or PC without losing a day of crop growth, food freshness or progress toward winter, and without coming back to a drifter in your face.
 
-Vintage Story only supports pausing in single player. On a server, time normally keeps running until everyone disconnects. Pause Together fills that gap.
+Vintage Story only supports pausing in single player. On a server, the world normally keeps running until everyone disconnects. Pause Together fills that gap.
+
+## What pausing does
+
+Each effect can be switched on or off per server, so you can stop time only, freeze creatures only, or both (the default).
+
+| Effect | Setting | What stops |
+|---|---|---|
+| Stop time | `PauseTime` | The game calendar: time of day, seasons, crop growth, food spoiling, and anything else that runs on game time. |
+| Freeze creatures | `FreezeCreatures` | Creature AI: animals, monsters, villagers and pets stop chasing, attacking, wandering or fleeing. Physics still applies, so something mid-jump still lands. |
+| No damage | `PreventDamageWhilePaused` | Players can't be hurt while paused. |
 
 ## How it works
 
-Each player's game tells the server when they open or close the pause menu. When every counted player is in a menu (after a short delay, so tapping Esc doesn't flicker the clock), the server stops the game calendar. Everything that depends on game time waits: the time of day, seasons, crop growth, food spoiling, and so on.
+Each player's game tells the server when they open or close the pause menu. When every counted player is in a menu (after a short delay, so tapping Esc doesn't flicker), the server pauses the world.
 
-Time is stopped the same way as vanilla `/time stop`, but Pause Together never changes your own time settings. It adds its own time speed modifier that cancels the others out, so an admin's `/time stop` or `/time speed` keeps working exactly as before. The modifier is also removed before every world save, so uninstalling the mod can never leave a world stuck with time frozen.
+Both effects use the game's own mechanisms and never change your own settings:
 
-**Note:** this pauses the *clock*, not the whole world. Creatures still move while time is paused. By default, players can't take damage while time is paused (`PreventDamageWhilePaused`), so nobody is attacked while away from the keyboard.
+- **Time** is stopped like vanilla `/time stop`, but through a separate time speed modifier that cancels the others out. An admin's `/time stop` or `/time speed` keeps working exactly as before.
+- **Creatures** are frozen with the game's `runAiTasks` world setting. If an admin has already turned creature AI off, Pause Together leaves it alone.
+- Both are **undone before every world save**, so removing the mod can never leave a world with time or creatures stuck frozen.
 
 ## Installing
 
 Put the mod zip in the `Mods` folder of the **server**, and of **each player** who wants their pause menu to count.
 
 - Players without the mod can still join the server.
-- By default they count as "always playing", so time doesn't pause while they're online (see `IgnorePlayersWithoutMod`).
+- By default they count as "always playing", so the world doesn't pause while they're online (see `IgnorePlayersWithoutMod`).
 - In single player the game already pauses on its own; the mod is harmless there.
 
 Requires Vintage Story 1.22 or newer.
@@ -32,24 +44,31 @@ The server creates `ModConfig/pausetogether.json` on first start:
 
 | Setting | Default | What it does |
 |---|---|---|
-| `Enabled` | `true` | Turn pausing on or off without uninstalling. |
+| `Enabled` | `true` | Turn the mod on or off without uninstalling. |
+| `PauseTime` | `true` | Stop game time while paused. |
+| `FreezeCreatures` | `true` | Freeze creature AI while paused. |
+| `PreventDamageWhilePaused` | `true` | Players take no damage while paused. |
 | `PauseThresholdPercent` | `100` | Share of counted players who must be in a menu. `100` = everyone; `50` = half. |
-| `IgnorePlayersWithoutMod` | `false` | `false`: players without the mod keep time running. `true`: they're left out of the count. |
+| `IgnorePlayersWithoutMod` | `false` | `false`: players without the mod keep the world running. `true`: they're left out of the count. |
 | `MenuDialogCodes` | `["escapemenudialog"]` | Which dialogs count as a menu. Add `"worldmapdialog"` to also pause while the map is open. |
-| `PauseDelaySeconds` | `1.0` | How long everyone must stay in a menu before time pauses. |
-| `AnnounceInChat` | `true` | Post a chat message when time pauses and resumes. |
-| `PreventDamageWhilePaused` | `true` | Players take no damage while time is paused. |
+| `PauseDelaySeconds` | `1.0` | How long everyone must stay in a menu before the world pauses. |
+| `AnnounceInChat` | `true` | Post a chat message when the world pauses and resumes. |
 
-After editing the file, run `/pausetogether reload` or restart the server.
+After editing the file, run `/pausetogether reload` or restart the server. The commands below change the main switches without editing the file.
 
 ## Commands
 
 | Command | Privilege | What it does |
 |---|---|---|
-| `/pausetogether` or `/ptog` | `chat` | Shows whether time is paused and who is in a menu. |
+| `/pausetogether` or `/ptog` | `chat` | Shows whether the world is paused, what pausing does, and who is in a menu. |
 | `/pausetogether status` | `chat` | Same as above. |
-| `/pausetogether enable` / `disable` | `controlserver` | Turns pausing on or off (saved to the config). |
+| `/pausetogether time on\|off` | `controlserver` | Whether pausing stops time. |
+| `/pausetogether creatures on\|off` | `controlserver` | Whether pausing freezes creatures. |
+| `/pausetogether damage on\|off` | `controlserver` | Whether players are protected from damage while paused. |
+| `/pausetogether enable` / `disable` | `controlserver` | Turns the mod on or off. |
 | `/pausetogether reload` | `controlserver` | Reloads `pausetogether.json`. |
+
+Commands that change a setting save it to the config file and apply it immediately.
 
 ## Building from source
 

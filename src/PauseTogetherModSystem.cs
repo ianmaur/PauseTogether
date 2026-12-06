@@ -82,6 +82,24 @@ public class PauseTogetherModSystem : ModSystem
                 .RequiresPrivilege(Privilege.controlserver)
                 .HandleWith(_ => SetEnabled(api, false))
             .EndSubCommand()
+            .BeginSubCommand("time")
+                .WithDescription(Lang.Get("pausetogether:cmd-time-desc"))
+                .RequiresPrivilege(Privilege.controlserver)
+                .WithArgs(api.ChatCommands.Parsers.Bool("on/off"))
+                .HandleWith(args => SetEffect(api, c => c.PauseTime = (bool)args[0], "pausetogether:cmd-time-set", (bool)args[0]))
+            .EndSubCommand()
+            .BeginSubCommand("creatures")
+                .WithDescription(Lang.Get("pausetogether:cmd-creatures-desc"))
+                .RequiresPrivilege(Privilege.controlserver)
+                .WithArgs(api.ChatCommands.Parsers.Bool("on/off"))
+                .HandleWith(args => SetEffect(api, c => c.FreezeCreatures = (bool)args[0], "pausetogether:cmd-creatures-set", (bool)args[0]))
+            .EndSubCommand()
+            .BeginSubCommand("damage")
+                .WithDescription(Lang.Get("pausetogether:cmd-damage-desc"))
+                .RequiresPrivilege(Privilege.controlserver)
+                .WithArgs(api.ChatCommands.Parsers.Bool("on/off"))
+                .HandleWith(args => SetEffect(api, c => c.PreventDamageWhilePaused = (bool)args[0], "pausetogether:cmd-damage-set", (bool)args[0]))
+            .EndSubCommand()
             .BeginSubCommand("reload")
                 .WithDescription(Lang.Get("pausetogether:cmd-reload-desc"))
                 .RequiresPrivilege(Privilege.controlserver)
@@ -100,5 +118,15 @@ public class PauseTogetherModSystem : ModSystem
         api.StoreModConfig(config, PauseTogetherConfig.FileName);
         server!.ApplyConfig(config);
         return TextCommandResult.Success(Lang.Get(enabled ? "pausetogether:cmd-enabled" : "pausetogether:cmd-disabled"));
+    }
+
+    /// <summary>Changes one setting, saves it to the config file and applies it immediately.</summary>
+    private TextCommandResult SetEffect(ICoreServerAPI api, Action<PauseTogetherConfig> change, string messageKey, bool value)
+    {
+        var config = LoadConfig(api);
+        change(config);
+        api.StoreModConfig(config, PauseTogetherConfig.FileName);
+        server!.ApplyConfig(config);
+        return TextCommandResult.Success(Lang.Get(messageKey, Lang.Get(value ? "pausetogether:on" : "pausetogether:off")));
     }
 }
